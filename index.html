@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADIOY Video Tools — alat video lokal di browser</title>
+<meta name="description" content="Potong video, ubah rasio, ambil thumbnail, dan tambah watermark teks langsung di browser. File tidak diunggah ke server mana pun.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>ADIOY Video Tools</h1>
+  <p>Potong video, ubah rasio, ambil thumbnail, dan tambah watermark — semua diproses lokal di browser kamu. File tidak diunggah ke mana pun.</p>
+</header>
+
+<main>
+  <section class="card" id="drop-zone">
+    <p class="drop-title">Tarik &amp; letakkan file video di sini</p>
+    <p class="muted">atau</p>
+    <label class="button" for="file-input">Pilih video dari perangkat</label>
+    <input type="file" id="file-input" accept="video/*" hidden>
+    <p class="muted small">MP4, WebM, MOV, dan format lain yang bisa diputar browser kamu.</p>
+  </section>
+
+  <section class="card" id="workspace" hidden>
+    <video id="preview" controls playsinline></video>
+    <p id="file-info" class="muted"></p>
+
+    <h2>Thumbnail (PNG)</h2>
+    <div class="row">
+      <button type="button" id="thumb-now">Ambil di posisi sekarang</button>
+      <button type="button" id="thumb-set">Ambil 25% / 50% / 75%</button>
+    </div>
+
+    <h2>Potong &amp; ekspor (WebM)</h2>
+    <div class="grid">
+      <label>Mulai (detik)
+        <span class="inline">
+          <input type="number" id="trim-start" min="0" step="0.1" value="0">
+          <button type="button" id="set-start" title="Pakai posisi video sekarang">Sekarang</button>
+        </span>
+      </label>
+      <label>Selesai (detik)
+        <span class="inline">
+          <input type="number" id="trim-end" min="0" step="0.1" value="0">
+          <button type="button" id="set-end" title="Pakai posisi video sekarang">Sekarang</button>
+        </span>
+      </label>
+      <label>Rasio aspek (potong tengah)
+        <select id="ratio">
+          <option value="original" selected>Asli</option>
+          <option value="9:16">9:16 — vertikal (Reels/TikTok/Shorts)</option>
+          <option value="1:1">1:1 — persegi</option>
+          <option value="16:9">16:9 — lanskap (YouTube)</option>
+          <option value="4:5">4:5 — potret (feed)</option>
+        </select>
+      </label>
+      <label>Tinggi maksimum
+        <select id="max-height">
+          <option value="0" selected>Asli</option>
+          <option value="720">720p (file lebih kecil)</option>
+          <option value="480">480p (file paling kecil)</option>
+        </select>
+      </label>
+      <label>Kualitas (bitrate)
+        <select id="bitrate">
+          <option value="0" selected>Otomatis</option>
+          <option value="1000000">Rendah — 1 Mbps</option>
+          <option value="2500000">Sedang — 2,5 Mbps</option>
+          <option value="5000000">Tinggi — 5 Mbps</option>
+          <option value="8000000">Sangat tinggi — 8 Mbps</option>
+        </select>
+      </label>
+      <label>Watermark teks (opsional, kanan bawah)
+        <input type="text" id="watermark" maxlength="60" placeholder="@namakamu">
+      </label>
+    </div>
+
+    <div class="row">
+      <button type="button" id="export" class="primary">Ekspor potongan</button>
+      <button type="button" id="cancel-export" hidden>Batalkan</button>
+      <a id="download" class="button" hidden download="adioy-video-tools.webm">Unduh hasil</a>
+    </div>
+    <p class="muted small">Ekspor merekam secara real-time, jadi video 30 detik butuh sekitar 30 detik. Jangan tutup tab ini selama proses.</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+
+<footer class="muted small">
+  <p>Proyek open-source berlisensi MIT. Semua pemrosesan terjadi di perangkat kamu; tidak ada file yang dikirim ke server.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
