@@ -1,5 +1,7 @@
 # ADIOY Video Tools
 
+**Bahasa Indonesia** · [English](README.en.md)
+
 Alat video sederhana yang berjalan **sepenuhnya di browser**: potong video,
 ubah rasio aspek, ambil thumbnail, dan tambahkan watermark teks — tanpa
 mengunggah file ke server mana pun.
